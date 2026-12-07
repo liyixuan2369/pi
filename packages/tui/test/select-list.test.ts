@@ -129,3 +129,21 @@ describe("SelectList", () => {
 		assert.deepStrictEqual(selections, ["item-5", "item-10", "item-11", "item-6"]);
 	});
 });
+
+describe("SelectList no-match line", () => {
+	it("stays within the requested width", () => {
+		const list = new SelectList([], 5, testTheme);
+		for (const width of [10, 15, 20, 21]) {
+			const rendered = list.render(width);
+			assert.strictEqual(rendered.length, 1);
+			for (const line of rendered) {
+				assert.ok(visibleWidth(line) <= width, `${JSON.stringify(line)} is wider than ${width}`);
+			}
+		}
+	});
+
+	it("shows the full message once the width allows it", () => {
+		const list = new SelectList([], 5, testTheme);
+		assert.deepStrictEqual(list.render(22), ["  No matching commands"]);
+	});
+});
